@@ -1,0 +1,17 @@
+{
+  "name": "PARADOX – Zeitlabor",
+  "short_name": "PARADOX",
+  "start_url": "./",
+  "scope": "./",
+  "lang": "de",
+  "display": "standalone",
+  "theme_color": "#080914",
+  "background_color": "#080914",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "type": "image/png",
+      "sizes": "180x180"
+    }
+  ]
+}
