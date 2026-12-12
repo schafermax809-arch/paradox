@@ -18,12 +18,12 @@ body{position:fixed;inset:0}
 [hidden],.defs{display:none!important}
 #home,#dust,#lab,#overlay{position:absolute;inset:0;overflow:hidden}
 #home,#lab{touch-action:none}
-#home #loop{--edgeTop:#485582;--face:#192b50;--high:#26385e;--rim:#4682b2;color:#86e5ff}
-#home #loop svg{color:#51cdff}
-#home #loop:is(:focus-visible,:hover){--rim:var(--mint);--face:#164764;--high:#225474;color:white}
+#home #chapters{--edgeTop:#485582;--face:#192b50;--high:#26385e;--rim:#4682b2;color:#86e5ff}
+#home #chapters svg{color:#51cdff}
+#home #chapters:is(:focus-visible,:hover){--rim:var(--mint);--face:#164764;--high:#225474;color:white}
 #home .main nav{width:min(100%,clamp(295px,23vw,398px))}
-#home #loop span{white-space:nowrap}
-#home #loop{font-size:clamp(15px,1.22vw,21px)}
+#home #chapters span{white-space:nowrap}
+#home #chapters{font-size:clamp(15px,1.22vw,21px)}
 #levelName{font-weight:400;white-space:nowrap}
 #obligation{color:#ffd05c;padding:4px 7px;background:#392a1b;white-space:nowrap;letter-spacing:0;font:400 clamp(13px,1.2vw,17px) var(--pixel)}
 #obligation.done{color:#6bffca;background:#0e342e}
@@ -62,7 +62,7 @@ body{position:fixed;inset:0}
 }
 @media(orientation:landscape) and (max-height:520px){
   #home .main nav{gap:7px;width:min(100%,245px)}
-  #home #loop{gap:8px;font-size:13px}
+  #home #chapters{gap:8px;font-size:13px}
   #home .main h1{margin-bottom:3vh}
   .lost .fracture{display:none}
   .lost #heading{margin:4px auto;max-width:none;font-size:21px}
@@ -395,7 +395,30 @@ dl,dd,p{margin:0}
   @keyframes rewind{to{transform:rotate(-360deg)}}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#chapters b{margin-left:auto;color:#8ce4ff;border:2px solid #5281a9;padding:5px;font:400 14px/1 var(--pixel)}
+#overlay.choose .panel{width:min(96%,468px);padding:20px 24px 26px}
+#levels{grid-template-columns:1fr;gap:12px}
+#overlay.choose #levels .wide{padding-inline:6%;gap:16px;height:clamp(47px,7.3vh,64px);font-size:clamp(15px,2.4vh,20px)}
+#levels b{font-weight:400;color:var(--accent);border-right:2px solid #5b5877;padding:5px 16px 5px 0}
+#levels svg{color:var(--accent);margin-left:auto;width:21px}
+#overlay.choose #levels .wide:is(:hover,:focus-visible){--rim:var(--accent)}
+@media(max-width:480px){
+  #overlay.choose .panel{width:100%;padding:15px 12px 19px}
+  #overlay.choose #heading{font-size:27px}
+  #overlay.choose #levels .wide{padding-inline:4%;gap:10px;font-size:clamp(13px,3.8vw,17px)}
+  #levels b{padding-right:10px}
+  #chapters b{margin-left:0}
+}
+@media(orientation:landscape) and (max-height:520px){
+  #overlay.choose .panel{width:min(100%,660px);padding:12px}
+  #overlay.choose #levels{grid-template-columns:1fr 1fr;gap:8px}
+  #overlay.choose #levels .wide{font-size:clamp(12px,2.2vw,15px);padding-inline:4%;gap:9px}
+  #levels b{padding-right:9px}
+  #levels svg{width:16px}
+}
 </style>
+  
   
   
   
@@ -448,7 +471,7 @@ dl,dd,p{margin:0}
       <h1><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTQgODgiPgo8ZyBmaWxsPSIjZmZmNWRmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgo8cGF0aCBkPSJNMCAwaDU0bDEyIDEydjM2TDU0IDYwSDI0djI4SDB6TTI0IDE5djIyaDE5VjE5WiIvPgo8cGF0aCBpZD0iYSIgZD0iTTczIDg4VjE0TDg3IDBoMzlsMTQgMTR2NzRoLTI0VjYzSDk3djI1Wk05NyAyMHYyNGgxOVYyMFoiLz4KPHBhdGggZD0iTTE0OSAwaDU0bDEzIDEzdjMxbC0xMSAxMSAxNCAzM2gtMjZsLTEyLTI5aC04djI5aC0yNHpNMTczIDE5djIxaDE5VjE5WiIvPgo8cGF0aCBkPSJNMjI1IDg4VjE0bDE0LTE0aDM5bDE0IDE0djc0aC0yNFY2M2gtMTl2MjVaTTI0OSAyMHYyNGgxOVYyMFoiLz4KPHBhdGggZD0iTTMwMSAwaDUzbDE1IDE1djU4bC0xNSAxNWgtNTN6TTMyNSAyMHY0OGgyMFYyMFoiLz4KPHBhdGggZD0iTTM3NyAxNGwxNC0xNGgzOWwxNCAxNHY2MGwtMTQgMTRoLTM5bC0xNC0xNHpNNDAxIDIwdjQ4aDE5VjIwWiIvPgo8cGF0aCBkPSJNNDQ4IDBoMjVsOSAyMyA5LTIzaDIzbC0xOCA0MyAxOCA0NWgtMjVsLTktMjQtOSAyNGgtMjRsMjAtNDVaIi8+CjwvZz48L3N2Zz4=" alt="PARADOX"></h1>
       <nav>
         <button id="play" class="wide primary"><svg aria-hidden="true"><use href="#playIcon"/></svg><span>Zeitlabor</span><kbd class="return"><svg aria-hidden="true"><use href="#enter"/></svg></kbd></button>
-        <button id="loop" class="wide"><svg aria-hidden="true"><use href="#hourglass"/></svg><span>The Causal Loop</span></button>
+        <button id="chapters" class="wide"><svg aria-hidden="true"><use href="#layers"/></svg><span>Kapitelwahl</span><b>05</b></button>
         <button id="help" class="wide "><svg aria-hidden="true"><use href="#keys"/></svg><span>Steuerung</span></button>
       </nav>
     </div>
@@ -486,6 +509,7 @@ dl,dd,p{margin:0}
       </div>
       <h2 id="heading"></h2>
       <div id="failure" hidden><div class="fracture"><svg><use href="#hourglass"/></svg></div><p></p><pre hidden></pre></div>
+      <nav id="levels" hidden aria-label="Kapitelwahl"></nav>
       <div id="guide" hidden>
         <dl class="bindings">
           <div><dt>Bewegen</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>oder Pfeiltasten</span></dd></div>
@@ -571,10 +595,57 @@ globalThis.Paradox = globalThis.Paradox || {};
     events:[{id:'A',tick:210,from:90,to:330,action:'terminal',dir:-1,
       role:'machine',requires:[],effect:'gateA'}]
   };
-  for(const l of [Paradox.lab,loop]){
+  const border=Paradox.lab.walls.slice(0,4);
+  const rack=(x,y,w,h)=>box(x,y,w,h,'rack');
+  const split=(x,y)=>[box(x,36,44,y-92),box(x,y+56,44,484-y)];
+  const door=(x,y)=>box(x,y-56,44,112);
+  const point=(x,y,r=55)=>({x,y,r});
+  const path=(...a)=>a.map(([x,y])=>({x,y}));
+  const counter={
+    id:'03',name:'Gegenstrom',rule:'current',width:1120,height:576,
+    result:'Polarität gewechselt',tint:'#09abaf',start:{x:100,y:150},
+    walls:[...border,...split(376,410),...split(760,150),
+      rack(36,36,106,52),rack(36,278,96,86),rack(132,240,84,76),
+      rack(420,232,114,80),rack(638,240,122,82),rack(804,282,164,92),
+      rack(980,36,104,72),rack(36,464,84,76),rack(654,470,106,70)],
+    machine:point(290,150,60),returnRing:point(590,150,60),
+    terminal:point(290,410),core:point(590,410),exit:point(1000,410),
+    doors:[door(376,410),door(760,150)],
+    wires:[path([290,410],[398,410]),path([590,150],[782,150])],
+    anchors:[point(112,427),point(584,268),point(1000,212)]
+  };
+  const relay={
+    id:'04',name:'Staffelwechsel',rule:'relay',width:1120,height:576,
+    result:'Beide Schleusen passiert',tint:'#ce6047',start:{x:100,y:150},
+    walls:[...border,...split(370,410),...split(780,150),
+      rack(270,36,100,54),rack(36,230,110,110),rack(280,242,90,74),
+      rack(414,36,84,86),rack(414,236,128,86),rack(690,278,90,98),
+      rack(824,448,110,92),rack(974,36,110,76),rack(920,256,164,76)],
+    padA:point(230,150,48),plate:point(550,410,48),
+    machine:point(230,410,60),returnRing:point(630,150,60),exit:point(1000,410),
+    doors:[door(370,410),door(780,150)],
+    wires:[path([230,150],[256,150],[256,340],[340,340],[340,410],[392,410]),path([550,410],[658,410],[658,218],[766,218],[766,150],[802,150])],
+    anchors:[point(104,404),point(730,438),point(880,216)]
+  };
+  const sync={
+    id:'05',name:'Gleichklang',rule:'sync',width:1120,height:576,
+    result:'Doppelkontakt synchronisiert',tint:'#984aff',start:{x:110,y:148},
+    walls:[...border,...split(796,278),
+      rack(36,36,110,54),rack(36,238,140,96),rack(36,464,124,76),
+      rack(314,36,138,52),rack(426,234,120,76),rack(694,36,102,76),
+      rack(708,426,88,114),rack(840,36,114,82),rack(970,444,114,96)],
+    padA:point(250,148,48),plate:point(620,408,48),
+    machine:point(620,148,60),returnRing:point(330,408,60),exit:point(1000,278),
+    doors:[door(796,278)],
+    wires:[path([250,148],[250,194],[386,194],[386,222],[752,222],[752,268],[818,268]),
+      path([620,408],[682,408],[682,352],[752,352],[752,288],[818,288])],
+    anchors:[point(236,338),point(568,488),point(962,180)]
+  };
+  Paradox.levels=[Paradox.lab,loop,counter,relay,sync];
+  for(const l of Paradox.levels){
     l.rings=l.returnRing?['machine','returnRing']:['machine'];
+    l.doors.forEach((b,i)=>l['gate'+i]=point(b.x+22,b.y+56));
   }
-  Paradox.levels=[Paradox.lab,loop];
 })();
 
 </script>
@@ -599,7 +670,7 @@ globalThis.Paradox = globalThis.Paradox || {};
       this.frames.push(pose);
       if (pose.plate) {
         if (!wasOn) {
-          this.contacts.push({first:this.end, last:this.end});
+          this.contacts.push({first:this.end, last:this.end,key:pose.sensor});
           this.record('Platte an');
         } else this.contacts[this.contacts.length-1].last = this.end;
       } else if (wasOn) this.record('Platte aus');
@@ -663,10 +734,11 @@ globalThis.Paradox = globalThis.Paradox || {};
       return live;
     }
     // Distance in ticks to the next recorded pressure interval, in local order.
-    nextContact() {
+    nextContact(key) {
       let soonest = Infinity;
       for (const track of this.copies) {
-        for (const {first,last} of track.contacts) {
+        for (const {first,last,key:sensor} of track.contacts) {
+          if(key&&key!==sensor)continue;
           const a = (first-this.now)*this.dir, b = (last-this.now)*this.dir;
           if (Math.max(a,b) >= 0) soonest = Math.min(soonest,Math.max(0,Math.min(a,b)));
         }
@@ -833,6 +905,146 @@ globalThis.Paradox = globalThis.Paradox || {};
 <script>
 'use strict';
 (() => {
+  const {HZ}=Paradox;
+  const seconds=t=>(t/HZ).toFixed(1).replace('.',',')+' s';
+  const ranges=(track,key)=>track.contacts.filter(r=>r.key===key).map(r=>[Math.min(r.first,r.last),Math.max(r.first,r.last)]);
+  // Intersect two sorted lists of closed tick intervals, retaining short gaps.
+  function overlap(a,b){
+    const hits=[];
+    for(let i=0,j=0;i<a.length&&j<b.length;){
+      const start=Math.max(a[i][0],b[j][0]),end=Math.min(a[i][1],b[j][1]);
+      if(start<=end)hits.push([start,end]);
+      if(a[i][1]<b[j][1])i++;else j++;
+    }
+    return hits;
+  }
+  class Circuit {
+    constructor(g){
+      this.g=g;
+      this.l=g.level;
+      this.current=this.l.rule==='current';
+      this.sync=this.l.rule==='sync';
+      this.first=[];
+      this.second=[];
+      this.shared=[];
+      this.charge=0;
+    }
+    get stage(){return this.g.time.turns.length;}
+    pad(p){
+      const key=this.stage===0?'padA':'plate';
+      if(this.current||this.stage>1||!Paradox.near(p,this.l[key]))return '';
+      return key;
+    }
+    objects(t,echoes){
+      const g=this.g;
+      const A=this.current?g.time.powered(t):g.p.sensor==='padA'||echoes.some(v=>v.pose.sensor==='padA');
+      const B=this.current?g.collected&&this.stage===2&&!A:g.p.sensor==='plate'||echoes.some(v=>v.pose.sensor==='plate');
+      const signals=this.sync?[A&&B]:[A,B];
+      const doors=signals.map((on,i)=>on||Paradox.inside(g.p,this.l.doors[i]));
+      return {echoes,power:A,plate:B,echoOn:echoes.some(v=>v.pose.sensor==='plate'),doors};
+    }
+    available(){
+      const g=this.g,p=g.p,l=this.l;
+      if(this.current&&this.stage===1){
+        if(!g.time.levers.length&&Paradox.near(p,l.terminal))return 'terminal';
+        if(!g.collected&&Paradox.near(p,l.core))return 'core';
+      }
+      const ring=['machine','returnRing'][this.stage];
+      if(ring&&Paradox.near(p,l[ring]))return ring;
+      return Paradox.near(p,l.exit)?'exit':'';
+    }
+    act(id){
+      const g=this.g,t=g.time;
+      if(id==='exit'){
+        if(this.stage===2){g.won=true;t.record('Ausgang');}
+        else g.say('Wechsle zuerst in die Vorwärtszeit.');
+      }else if(id==='core'){g.collected=true;t.record('Kern');}
+      else if(id==='terminal'){t.record('Schalter');g.say('A leitet das Signal in die Vergangenheit.');}
+      else if(id==='machine'||id==='returnRing'){
+        if(this.current){
+          if(this.stage===1&&!g.collected)return g.say('Ring II braucht den Datenkern.');
+        }else{
+          if(!this.charge)return g.say(this.stage?'Nimm zuerst B auf.':'Nimm zuerst A auf.');
+          if(this.sync&&this.stage===1&&!this.shared.length)return g.say('A und B brauchen einen gemeinsamen Takt.');
+        }
+        g.invert(id);this.charge=0;
+      }else g.say('Geh näher an ein Gerät heran.');
+    }
+    afterTick(){
+      if(this.current)return;
+      const g=this.g,t=g.time,s=this.stage;
+      if(g.p.sensor){
+        this.charge=Math.max(this.charge,g.holdTicks);
+        if(s===0)this.first=ranges(t.active,'padA');
+        else{
+          this.second=ranges(t.active,'plate').reverse();
+          if(this.sync)this.shared=overlap(this.first,this.second);
+        }
+      }
+      if(!s)return;
+      // A missed playback cannot be recovered in a one-way chamber.
+      if(this.sync){
+        if(s===1&&t.now<this.first[0][0]&&!this.shared.length)
+          g.stop('miss','K1 hat A verlassen, bevor du B erreicht hast. Halte A länger und gehe von Ring I direkt zu B.');
+        if(s===2&&t.now>this.shared.at(-1)[1]&&this.before(0))
+          g.stop('miss','Der Doppelkontakt ist vorbei. Bleib beim nächsten Mal länger auf beiden Platten.');
+      }else{
+        if(t.now<this.first[0][0]&&s===1&&this.before(0))
+          g.stop('miss','Das Zeitfenster von A ist vorbei. Halte die erste Platte länger.');
+        if(s===2&&t.now>this.second.at(-1)[1]&&this.before(1))
+          g.stop('miss','K2 hat B verlassen. Nimm auf B eine längere Pause auf.');
+      }
+    }
+    before(i){
+      const g=this.g,d=this.l.doors[i];
+      return g.p.x<=d.x-15+1e-6&&!g.state.doors[i];
+    }
+    hint(help,use){
+      const g=this.g,a=this.available(),t=g.time,s=this.stage;
+      const target=(key,line)=>help(key,a===key?use+' · '+line:line);
+      const exit=()=>target('exit','Zum Ausgang.');
+      if(this.current){
+        if(!s)return target('machine','Kehre für Schalter A die Zeit um.');
+        if(!t.levers.length)return target('terminal','Sende das Signal rückwärts.');
+        if(!g.collected)return target('core','Hol den Kern hinter A.');
+        if(s===1)return target('returnRing','Wechsle am zweiten Ring vorwärts.');
+        if(g.state.power)return help('gate1','B öffnet nach dem Signal in '+seconds(t.levers[0].time-t.now+1)+'.');
+        return exit();
+      }
+      const charge=(key,name,ring)=>{
+        if(this.charge>=Paradox.hold)return target(ring,'Spur '+name+' bereit. Zeit umkehren.');
+        if(g.p.sensor===key)return help(key,'Halte '+name+' noch '+seconds(Paradox.hold-g.holdTicks)+'.');
+        return help(key,'Nimm auf Platte '+name+' 2,5 s auf.');
+      };
+      if(!s)return charge('padA','A','machine');
+      if(!this.sync){
+        const i=s-1,d=this.l.doors[i];
+        if(g.p.x<d.x+d.w+15){
+          if(g.state.doors[i])return help('gate'+i,'Durch die offene Schleuse!');
+          const wait=t.nextContact(i?'plate':'padA');
+          return help('gate'+i,'K'+s+' öffnet '+(i?'B':'A')+(isFinite(wait)?' in '+seconds(wait):'')+'.');
+        }
+        return i?exit():charge('plate','B','returnRing');
+      }
+      if(s===1){
+        const len=this.shared.reduce((n,[x,y])=>Math.max(n,y-x+1),0);
+        if(len>=120||len&&t.now<this.first[0][0])return target('returnRing','Doppelkontakt bereit. Zu Ring II.');
+        if(g.p.sensor==='plate')return help('plate',g.state.power?'Halte beide Signale · '+seconds(len):'Bleib auf B, bis K1 auf A steht.');
+        return help('plate','Halte B gleichzeitig mit K1 auf A.');
+      }
+      if(g.p.x>=this.l.doors[0].x+59)return exit();
+      if(g.state.doors[0])return help('gate0','Beide Signale aktiv. Jetzt durch!');
+      const next=this.shared.find(r=>r[0]>=t.now);
+      return help('gate0',next?'Doppelkontakt in '+seconds(next[0]-t.now)+'. Zum Tor!':'Zum Doppeltor!');
+    }
+  }
+  Object.assign(Paradox,{Circuit,overlap});
+})();
+
+</script>
+<script>
+'use strict';
+(() => {
   const {Timeline,HZ} = Paradox;
   const maxSteps=HZ*60*15,maxTurns=48;
   const radius = 15, speed = 200, hold = HZ * 2.5;
@@ -871,10 +1083,12 @@ globalThis.Paradox = globalThis.Paradox || {};
       this.holdTicks = this.best = 0;
       this.notice = '';
       this.until = 0;
+      if(level.rule)this.circuit=new Paradox.Circuit(this);
       this.state = this.objects(0);
     }
     objects(t) {
       const echoes = this.time.echoes(t);
+      if(this.circuit)return this.circuit.objects(t,echoes);
       if(this.causal){
         this.future.add(echoes,t);
         const power=this.causal.signal(t,this.future);
@@ -888,6 +1102,7 @@ globalThis.Paradox = globalThis.Paradox || {};
       return {echoes,power,echoOn,plate,doors};
     }
     available() {
+      if(this.circuit)return this.circuit.available();
       const l = this.level;
       for(const id of l.rings)if(near(this.p,l[id]))return id;
       if(this.causal){
@@ -947,6 +1162,7 @@ globalThis.Paradox = globalThis.Paradox || {};
     interact() {
       const a = this.available(), time = this.time;
       this.until = 0;
+      if(this.circuit)return this.circuit.act(a);
       if(this.causal)return this.loopAction(a);
       switch (a) {
         case 'terminal': time.record('Schalter'); break;
@@ -989,7 +1205,8 @@ globalThis.Paradox = globalThis.Paradox || {};
         const travel = Math.hypot(this.p.x-p.x,this.p.y-p.y);
         p.stride += travel / 6;
       }
-      p.plate = !!l.plate&&near(p,l.plate);
+      if(this.circuit)p.sensor=this.circuit.pad(p);
+      p.plate = this.circuit?!!p.sensor:!!l.plate&&near(p,l.plate);
       this.holdTicks = p.plate ? this.holdTicks+1 : 0;
       this.best = Math.max(this.best,this.holdTicks);
       this.p = p;
@@ -998,6 +1215,8 @@ globalThis.Paradox = globalThis.Paradox || {};
       this.state = this.objects(time.now);
       const hit=this.contacts.scan(this,previous);
       if(hit)return this.stop('collision',hit.future?'Du hast dein zukünftiges Ich berührt.':'Du hast Zeitkopie K'+(hit.id+1)+' berührt. Verlasse den Ring auf einem anderen Weg.');
+      this.circuit?.afterTick();
+      if(this.failure)return;
       const attempt=action?this.interact():undefined;
       if(action)this.state=this.objects(time.now);
       const reason=this.detector.check(this,attempt);
@@ -1028,6 +1247,7 @@ globalThis.Paradox = globalThis.Paradox || {};
       const help = (target,text) => ({target,text:this.until>t.steps ? this.notice : text});
       if(this.contacts.danger>.42)return {target:null,text:'Abstand halten! Kontakt löscht beide Zeitversionen aus.'};
       if(this.causal)return this.loopHint(help,use);
+      if(this.circuit)return this.circuit.hint(help,use);
       if (this.p.x > l.doors[1].x + l.doors[1].w) {
         if (!this.collected) return help('core', a==='core' ? use+' · Datenkern aufnehmen' : 'Hol den leuchtenden Datenkern.');
         return help('exit', a==='exit' ? use+' · Labor verlassen' : 'Bring den Datenkern zum Ausgang.');
@@ -1199,7 +1419,7 @@ globalThis.Paradox = globalThis.Paradox || {};
         this.panels[i]=Math.max(0,Math.min(1,u));
       });
       if(s.power&&!prev.power&&!game.causal) {
-        this.emit(l.terminal,mint,84,26,16);
+        this.emit(l.terminal||l.padA,mint,84,26,16);
         this.playerPop=1;
       }
       if(game.causal){
@@ -1209,13 +1429,14 @@ globalThis.Paradox = globalThis.Paradox || {};
           if(e.actual){this.emit(l.returnRing,mint,86,26,15);this.playerPop=1;}
         }
       }
-      if(s.plate&&!prev.plate)this.emit(l.plate,mint,72,22);
+      if(s.plate&&!prev.plate)this.emit(l.plate||l.returnRing,mint,72,22);
+      const plate=l[p.sensor||'plate'];
       if(game.holdTicks===Paradox.hold){
-        this.emit(l.plate,ivory,107,29,25);
-        this.emit(l.plate,mint,81,18,8);
+        this.emit(plate,ivory,107,29,25);
+        this.emit(plate,mint,81,18,8);
         this.playerPop=1;
       } else if(game.holdTicks && game.holdTicks<Paradox.hold && game.holdTicks%30===0) {
-        this.emit(l.plate,gold,61,15,6);
+        this.emit(plate,gold,61,15,6);
       }
       if(t.dir!==this.direction) {
         this.shock=1;
@@ -1396,6 +1617,11 @@ globalThis.Paradox = globalThis.Paradox || {};
       this.floor(W,H,top);
       this.windows(W,top);
       this.spill(W,top);
+      if(this.level.tint){
+        const tint=this.level.tint;
+        this.box(0,0,W,H,tint+(inverse?'1f':'28'));
+        this.halo(W*.48,top,W*.32,tint,.27);
+      }
       const fixtures=this.level.walls.map(b=>this.bounds(b));
       for(const [x,y,w,h] of fixtures.slice(1)){
         this.box(x+3,y+6,w+2,h+2,'#07061a55');
@@ -1448,13 +1674,19 @@ globalThis.Paradox = globalThis.Paradox || {};
       g.addColorStop(0,this.palette[7]+'99');g.addColorStop(.35,'#20152b00');g.addColorStop(.88,'#20285a12');g.addColorStop(1,'#040820bc');
       this.box(0,top,W,H-top,g);
       const sites=this.level.events?[{x:196,y:368},{x:510,y:106},{x:887,y:324}]:[{x:143,y:199},{x:411,y:176},{x:949,y:291}];
-      for(const [i,anchor] of sites.entries()){
+      for(const [i,anchor] of (this.level.anchors||sites).entries()){
         const [x,y]=this.at(anchor);
         this.text('0'+(i+1),x,y,'#b2aed52b',3);
         this.box(x-16,y+13,32,1,'#aaa6c536');
       }
       // Worn floor guides and service strips follow the actual collision map.
-      for(const [x,w] of (this.level.events?[[36,284],[364,720]]:[[36,240],[320,472],[836,248]])){
+      const sections=this.level.doors.map((door,i,list)=>{
+        const start=i?list[i-1].x+44:36;
+        return [start,door.x-start];
+      });
+      const last=this.level.doors.at(-1).x+44;
+      sections.push([last,1084-last]);
+      for(const [x,w] of sections){
         for(const X of [x+14,x+w-14]){
           for(let y=60;y<521;y+=22){
             const [a,b]=this.at({x:X,y});
@@ -2089,7 +2321,9 @@ globalThis.Paradox = globalThis.Paradox || {};
       this.halo(a,b,39,col,open?.23:.35);
       const u=this.portrait?x-12:a,v=this.portrait?b:y-13;
       this.box(u-9,v-9,19,18,ink);this.box(u-8,v-8,17,16,iron);
-      this.box(u-7,v-7,15,15,dark);this.text(id?'B':'A',u,v,paper,2);
+      this.box(u-7,v-7,15,15,dark);
+      if(g.circuit?.sync)this.text('AB',u,v,paper);
+      else this.text(id?'B':'A',u,v,paper,2);
     }
 
     terminal(g){
@@ -2105,8 +2339,8 @@ globalThis.Paradox = globalThis.Paradox || {};
       for(let j=0;j<4;j++)this.box(x-10+j*3,y+2,2,1,rim);
       this.halo(x,y-6,30,col,.27);
     }
-    pad(g){
-      const [x,y]=this.at(this.level.plate), on=g.state.plate, lift=on?0:-3;
+    pad(g,key='plate'){
+      const [x,y]=this.at(this.level[key]), on=key==='padA'?g.state.power:g.state.plate, lift=on?0:-3;
       const col=on?mint:gold;
       this.box(x-22,y-20,44,43,ink);
       this.box(x-21,y-20,42,41,iron);this.box(x-20,y-19,40,40,dark);
@@ -2114,9 +2348,9 @@ globalThis.Paradox = globalThis.Paradox || {};
       this.box(x-18,y-16+lift,36,33,col);
       this.box(x-16,y-14+lift,32,29,on?'#135259':'#6c412a');
       for(let j=-12;j<16;j+=4)this.box(x-15,y+j+lift,30,1,'#130d2488');
-      this.text('B',x,y+lift,col,2);
+      this.text(key==='plate'?'B':'A',x,y+lift,col,2);
       this.halo(x,y,38,col,.18);
-      if(g.holdTicks){
+      if(g.holdTicks&&(!g.circuit||g.p.sensor===key)){
         const amt=Math.min(1,g.holdTicks/Paradox.hold);
         for(let i=0;i<30;i++){
           const a=i/30*tau-Math.PI/2;
@@ -2143,7 +2377,7 @@ globalThis.Paradox = globalThis.Paradox || {};
       }
     }
     exitPad(g,t){
-      const [x,y]=this.at(this.level.exit), open=g.causal?g.causal.complete&&g.time.dir===1:g.collected, col=open?mint:'#9a9fc0';
+      const [x,y]=this.at(this.level.exit), open=g.circuit?g.circuit.stage===2:g.causal?g.causal.complete&&g.time.dir===1:g.collected, col=open?mint:'#9a9fc0';
       this.box(x-22,y-21,44,44,ink);this.box(x-20,y-19,40,40,iron);
       this.box(x-18,y-17,36,36,ink);
       for(let j=0;j<6;j++)this.box(x-15,y-4+j*4,30,3,dark);
@@ -2166,7 +2400,7 @@ globalThis.Paradox = globalThis.Paradox || {};
     focus(g,target,t) {
       const door=target==='gate';
       const [x,y]=this.at(door?{x:814,y:288}:this.level[target]);
-      const d=({returnRing:37,machine:37,terminal:17,plate:25,core:19,gate:29,exit:25})[target];
+      const d=({returnRing:37,machine:37,terminal:17,padA:25,plate:25,core:19,gate:29,gate0:29,gate1:29,exit:25})[target];
       const cy=y-(target==='core'?7:target==='terminal'?3:this.level.rings.includes(target)?5:0);
       const wave=this.fx.reduce.matches?0:Math.round(1.5*Math.sin(t*5));
       for(const i of [-1,1])for(const j of [-1,1]){
@@ -2313,12 +2547,24 @@ globalThis.Paradox = globalThis.Paradox || {};
       }
       c.globalAlpha=1;
       [g.state.power,g.state.plate,g.collected].forEach((on,i)=>{
-        if(on)this.electric(this.wires[i],anim);
+        if(on&&this.wires[i])this.electric(this.wires[i],anim);
       });
       this.level.doors.forEach((_,i)=>this.door(g,i,anim));
-      this.terminal(g);this.portal(g,t);this.exitPad(g,anim);
+      if(this.level.terminal)this.terminal(g);
+      this.portal(g,t);this.exitPad(g,anim);
+      if(this.level.plate)this.pad(g);
+      if(this.level.padA)this.pad(g,'padA');
+      if(this.level.core)this.pickup(g,anim);
       if(g.causal)this.loopDevices(g,anim);
-      else {this.pad(g);this.pickup(g,anim);}
+      if(g.circuit){
+        this.portal(g,t,'returnRing');
+        for(const [i,id] of this.level.rings.entries()){
+          const [x,y]=this.at(this.level[id]),active=i===g.circuit.stage;
+          this.box(x-13,y+27,27,13,'#08081a');
+          this.box(x-12,y+27,25,2,active?(i?red:blue):'#47415f');
+          this.text(i?'II':'I',x,y+34,active?paper:'#9794b0');
+        }
+      }
       if(hint.target&&g.available()!==hint.target && !(hint.target==='plate'&&g.p.plate))this.focus(g,hint.target,time.steps/60);
       let slot=0;
       for(const {track} of g.state.echoes)this.runner(track,g,slot++,track.id);
@@ -2409,6 +2655,16 @@ globalThis.Paradox = globalThis.Paradox || {};
         c.font='bold 11px monospace';c.textAlign='center';
         c.fillText('A',x+8,Math.min(y-3,14));
         if(e.actual)c.fillRect(pos(e.actual.tick)-3,h-7,6,6);
+      }
+      if(g.circuit){
+        const q=g.circuit;
+        for(const [pairs,col,y0] of [[q.first,red,2],[q.second,blue,h-5],[q.shared,mint,y-8]]){
+          c.fillStyle=col;
+          for(const [a,b] of pairs)c.fillRect(pos(a),y0,Math.max(2,pos(b)-pos(a)),3);
+        }
+        for(const e of time.levers){
+          c.fillStyle='#ffcb59';c.fillRect(pos(e.time)-1,1,3,h-2);
+        }
       }
       for(const track of [...time.copies,time.active]){
         const a=pos(track.start), b=pos(track.end);
@@ -2938,6 +3194,23 @@ globalThis.Paradox = globalThis.Paradox || {};
   const world=$('#world'), area=$('#lab'), dialog=$('#overlay'), home=$('#home');
   const view=new Renderer(world,$('#field'),$('#line'),lab);
   let selected=lab;
+  const {levels}=Paradox;
+  const nextLevel=()=>levels[levels.indexOf(selected)+1];
+  const chooser=$('#levels');
+  for(const [i,l] of levels.entries()){
+    const button=document.createElement('button');
+    button.id=i===1?'loop':'chapter'+l.id;
+    button.className='wide';
+    button.style.setProperty('--accent',['#ffbd75','#75d0ff','#58ffda','#ff9374','#d8a1ff'][i]);
+    const label=document.createElement('span'),number=document.createElement('b');
+    number.textContent=l.id;label.textContent=l.name;
+    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    const glyph=document.createElementNS(icon.namespaceURI,'use');
+    glyph.setAttribute('href','#'+['gem','hourglass','power','layers','target'][i]);
+    icon.setAttribute('aria-hidden','true');icon.append(glyph);
+    button.append(number,label,icon);chooser.append(button);
+    button.addEventListener('click',()=>start(l));
+  }
   const root=document.documentElement;
   const fullscreen=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
   const playing=()=>mode==='play';
@@ -2983,7 +3256,7 @@ globalThis.Paradox = globalThis.Paradox || {};
     accumulator=0;
     previous=performance.now();
     document.activeElement?.blur();
-    home.hidden=!['home','help'].includes(next);
+    home.hidden=!['home','help','choose'].includes(next);
     area.hidden=!home.hidden||next==='won';
     $('#full').hidden=next!=='home'||!fullscreen;
     dialog.hidden=next==='home'||next==='play';
@@ -2991,16 +3264,21 @@ globalThis.Paradox = globalThis.Paradox || {};
       const info=next==='help'||next==='guide', won=next==='won',lost=next==='lost';
       dialog.classList.toggle('lost',lost);
       dialog.classList.toggle('annihilation',lost&&game.failure.kind==='collision');
-      dialog.classList.toggle('advance',won&&selected===lab);
+      const choose=next==='choose',following=nextLevel();
+      dialog.classList.toggle('advance',won&&!!following);
+      dialog.classList.toggle('choose',choose);
+      chooser.hidden=!choose;
+      $('#resume').parentElement.hidden=choose;
       $('#failure').hidden=!lost;
-      $('#next').hidden=!(won&&selected===lab);
-      setText($('#chapter'),next==='help'?'Phase 02':'Kapitel '+selected.id);
-      setText($('#titleName'),next==='help'?'Causality':selected.name);
-      setText($('#result'),selected===lab?'Datenkern gesichert':'Schleife geschlossen');
+      $('#next').hidden=!won||!following;
+      if(following)setText($('#next span'),'Kapitel '+following.id);
+      setText($('#chapter'),choose?'Paradox':next==='help'?'Phase 02':'Kapitel '+selected.id);
+      setText($('#titleName'),choose?'01 – 05':next==='help'?'Causality':selected.name);
+      setText($('#result'),selected.result||(selected===lab?'Datenkern gesichert':'Schleife geschlossen'));
       dialog.classList.toggle('won',won);
       dialog.classList.toggle('info',info);
       horizon.hidden=!won;
-      setText($('#heading'),info?'Steuerung':won?'Kapitel abgeschlossen':'Pause');
+      setText($('#heading'),choose?'Kapitelwahl':info?'Steuerung':won?'Kapitel abgeschlossen':'Pause');
       if(lost){
         const f=game.failure;
         if(f.kind==='collision'&&!reduced.matches){
@@ -3013,7 +3291,7 @@ globalThis.Paradox = globalThis.Paradox || {};
           dialog.appendChild(flash);
           setTimeout(()=>flash.remove(),480);
         }
-        setText($('#heading'),({collision:'TEMPORAL ANNIHILATION',paradox:'PARADOX DETECTED',limit:'Spurlimit'})[f.kind]);
+        setText($('#heading'),({collision:'TEMPORAL ANNIHILATION',paradox:'PARADOX DETECTED',limit:'Spurlimit',miss:'Fenster verpasst'})[f.kind]);
         setText($('#failure p'),f.reason);
         $('#failure pre').hidden=!debug;
         setText($('#failure pre'),log.textContent);
@@ -3053,7 +3331,7 @@ globalThis.Paradox = globalThis.Paradox || {};
   }
   function resume() {
     if(mode==='won'||mode==='lost')start();
-    else show(({help:'home',guide:'pause',pause:'play'})[mode]||mode);
+    else show(({choose:'home',help:'home',guide:'pause',pause:'play'})[mode]||mode);
   }
   function toggleDebug() {
     debug=!debug;
@@ -3069,13 +3347,13 @@ globalThis.Paradox = globalThis.Paradox || {};
     if(!playing()){
       const step=({ArrowUp:-1,ArrowLeft:-1,KeyA:-1,KeyW:-1,ArrowDown:1,ArrowRight:1,KeyS:1,KeyD:1})[code];
       if(step){
-        const list=Array.from((mode==='home'?home:dialog).querySelectorAll('nav button:not([hidden])'));
+        const list=Array.from((mode==='home'?home:dialog).querySelectorAll('nav:not([hidden]) button:not([hidden])'));
         const i=list.indexOf(target);
         list[i<0?(step>0?0:list.length-1):(i+step+list.length)%list.length].focus();
         return true;
       }
       if((code==='Enter'||code==='Space')&&target.tagName!=='BUTTON'){
-        (mode==='home'?$('#play'):$('#resume')).click();
+        (mode==='home'?$('#play'):mode==='choose'?chooser.firstElementChild:$('#resume')).click();
         return true;
       }
     }
@@ -3090,7 +3368,7 @@ globalThis.Paradox = globalThis.Paradox || {};
     return true;
   }
   on('play',()=>start(lab)); on('help',()=>show('help')); on('menu',()=>show('home'));
-  on('loop',()=>start(Paradox.loop));on('next',()=>start(Paradox.loop));
+  on('chapters',()=>show('choose'));on('next',()=>start(nextLevel()));
   on('again',()=>start());
   on('resume',resume);on('dismiss',resume);on('instructions',()=>show('guide'));
   on('pause',()=>show('pause'));on('restart',()=>start());on('diagnostics',toggleDebug);
