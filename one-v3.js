@@ -291,41 +291,141 @@ globalThis.Paradox ||= {};
       if(!this.seen.includes(room.id))this.seen.push(room.id);
       if(room.id===5&&this.chapter===1){
         this.chapter=2;this.bannerUntil=g.time.steps+175;
-        this.say(g,'Ring I erkennt dich. Dieselbe Signatur war hinter dem Glas.',5);
+        this.say(g,'Ring I dreht die Zeit um. Wer war hinter dem Glas?',5);
         g.checkpoint();
       }
-    }
-    goal(g){
-      const a=g.link;
-      if(a.epoch===null)return 'Keine Erinnerung. Am Empfang blinkt ein Terminal.';
-      if(!g.time.copies.length){
-        if(!a.observed.door)return 'Hinter der Scheibe bewegt sich etwas.';
-        if(a.print===null)return 'Hinter A · In der Versorgung südlich des Atriums bewegt sich etwas.';
-        if(!a.observed.B)return 'Das Labor wartet auf Signal B.';
-        return 'Im Osten meldet sich Ring I.';
-      }
-      if(!this.returned){
-        if(a.armed===null)return 'Nordausgang C · Relais B liegt in der Sicherheit.';
-        if(a.locked===null)return 'Schleuse D ist offen. Folge dem Gang nach Westen zu A.';
-        return 'Die Aufnahme stimmt. Ring II liegt westlich von A.';
-      }
-      if(!this.archive)return 'Das Archiv südlich des Empfangs ist entsperrt.';
-      if(a.verified===null)return 'Warte am Archivterminal auf den Abdruck am Kran.';
-      if(!this.done)return 'Schleuse F führt zum Speicher östlich der Turbine.';
-      return '02 abgeschlossen · Die Aufzeichnung bleibt offen.';
     }
     read(g,id){
       const a=g.link;
       return ({
         desk:this.done?'ABSENDER 07  //  Übertragung läuft noch.':a.epoch!==null&&g.time.now>=a.A?
-          'Zutritt A bestätigt. Personen im Gebäude — 01.':'DO NOT ENTER THE REACTOR. YOU ALREADY KNOW WHY.',
+          'Zutritt A bestätigt. Personen im Gebäude — 01.':'„Betritt den Reaktor nicht. Du weißt schon, warum.“',
         note:'Schicht 07 · Die blaue Zelle fällt nach oben. Der Kran fängt sie nur in der Mitte.',
         record:'Protokoll I · Blau läuft rückwärts. Meide deine rote Spur. Nur die Ringe schirmen dich ab.',
-        reactor:'07  //  Deine Stimme sendet die Warnung an den Empfang. Die zweite Stimme kommt aus dem Kern.'
+        reactor:'Die Warnung kam von dir. Doch wem gehört die zweite Stimme?'
       })[id];
     }
   }
   Object.assign(Paradox,{Story,chapters});
+})();
+
+'use strict';
+(() => {
+  // Everything here is derived from the current save, including old v3 saves.
+  function target(g){
+    const a=g.link,s=g.story;
+    if(s.done)return '';
+    if(a.epoch===null)return 'desk';
+    if(g.mode==='watch')return 'desk';
+    if(a.print===null)return 'core';
+    if(!g.time.copies.length)return 'machine';
+    if(a.armed===null)return 'relay';
+    if(!a.complete||g.mode==='scan')return 'scanner';
+    if(!s.returned)return 'returnRing';
+    if(!s.archive||a.verified===null)return 'archive';
+    return 'reactor';
+  }
+  const steps={
+    desk:['LOG 01 lesen','Du wachst ohne Erinnerung auf. Im Empfang leuchtet ein Bildschirm. Vielleicht weiß das System, wer du bist.',
+      'Geh zum gelben Bildschirm mit der Aufschrift LOG 01.'],
+    core:['Magnetkran starten','Die Gestalt hinter der Scheibe hat Tür A mit deiner Kennung geöffnet. Im Labor lassen sich die Aufnahmen prüfen. Dafür braucht der Ring Strom.',
+      'Geh durch Tür A ins Atrium. Im Süden führt der Durchgang in die Versorgung. Der Kran fängt die blaue Zelle selbst.'],
+    machine:['Ring I benutzen','Die blaue Zelle versorgt Ring I mit Strom. Er dreht die Zeit für dich um. So kannst du herausfinden, wer hinter der Scheibe war.',
+      'Geh durchs Atrium und durch Tür B ins Labor. Stell dich in den rot-blauen Ring I und aktiviere ihn.'],
+    relay:['Relais B aktivieren','Du läufst jetzt rückwärts durch die Zeit. Die rote Figur wiederholt deinen Hinweg. Nur im Ring dürft ihr euch berühren.',
+      'Geh oben durch C und dann nach links zum Bildschirm B. Aktiviere ihn vor Ablauf der Frist, damit sich die Labortür bei deinem ersten Besuch öffnet.'],
+    scanner:['Scanner A starten','Das Relais steuert die Labortür. Jetzt fehlt der Scan, der dir am Empfang Tür A geöffnet hat.',
+      'Geh durch D nach links. Stell dich auf das gelbe Feld A und starte den Scan. Die Anlage übernimmt die Bewegung hinter dem Glas.'],
+    returnRing:['Ring II benutzen','Du warst die Gestalt hinter der Scheibe. Dein Scan hat deinem früheren Ich Tür A geöffnet.',
+      'Geh nach links in Ring II. Er dreht deine Zeit wieder vorwärts. Danach geh nach unten, damit du deiner Kopie ausweichst.'],
+    archive:['Archivterminal lesen','Du bist wieder vorwärts unterwegs. Im Archiv steht, woher die Warnung vom Empfang kam. Meide beide Kopien.',
+      'Geh durch R zurück zum Empfang und unten durch G ins Archiv. Das Terminal sucht deinen früheren Besuch beim Kran.'],
+    reactor:['Speicher 07 lesen','Das Archiv hat deine Spur am Kran erkannt. Die Warnung kam aus dem Reaktor. Dort liegt die Originalaufnahme.',
+      'Geh nach rechts durch E und F. Lauf oben oder unten um die große Turbine und lies den Bildschirm 07.'],
+    '':['Aufnahme gefunden','Die Warnung am Empfang kam von dir. Doch auf dem Band ist noch eine zweite Stimme zu hören.',
+      'Du hast beide Kapitel geschafft. Du kannst die Anlage weiter erkunden.']
+  };
+  const automatic={
+    watch:['Schau nach oben hinter das Glas.','„Betritt den Reaktor nicht. Du weißt schon, warum.“'],
+    crane:['Warte, bis der Kran die Zelle greift.','Die blaue Zelle bewegt sich gegen die Zeit.'],
+    spin:['Bleib im Ring.','Der Ring bereitet die Zeitumkehr vor.'],
+    scan:['Schau durch das Glas zum Empfang.','Der Scanner führt dich automatisch über das Feld.'],
+    verify:['Warte auf den Abgleich.','Dein früheres Ich erreicht gleich den Kran.']
+  };
+  function guidance(g,touch){
+    const id=target(g),[task,why,how]=steps[id],r=g.room.id,device=g.available();
+    const active=automatic[g.mode];
+    const action=touch?'Aktion antippen':'E drücken';
+    const routes={
+      desk:touch?'Zieh den Joystick zum gelben LOG 01.':'Geh mit WASD oder den Pfeiltasten zu LOG 01.',
+      core:r===3?'Geh rechts durch Tür A ins Atrium.':r===4?'Geh nach unten zur Versorgung.':r===7?'Stell dich unter die blaue Zelle auf 07.':'Geh links durch B ins Atrium.',
+      machine:r===7?'Geh nach oben ins Atrium.':r===5?'Geh zum rot-blauen Ring I.':r===3?'Geh rechts durch Tür A.':'Geh rechts durch B ins Labor.',
+      relay:r===5?'Geh oben durch C. Halte Abstand zu Rot.':r===2?'Lauf links in die Sicherheit.':r===1?'Geh zum Bildschirm B.':r===4?'Geh oben durch H zur Sicherheit.':'Suche Relais B in der Sicherheit.',
+      scanner:r===1?'Geh links durch D zur Beobachtung.':r===0?'Stell dich auf das gelbe Feld A.':'Geh zum Scanner in der Beobachtung.',
+      returnRing:r===0?'Geh nach links in Ring II.':'Kehre zur Beobachtung zurück.',
+      archive:r===0?'Geh unten durch R zum Empfang.':r===3?'Geh unten durch G ins Archiv.':r===6?'Geh zum Bildschirm ARCHIV.':'Kehre zum Empfang zurück und geh durch G.',
+      reactor:r===6?'Geh rechts durch Tür E.':r===7?'Geh rechts durch F zum Reaktor.':r===8?'Geh um die Turbine zum Bildschirm 07.':'Suche den Speicher im Reaktor.',
+      '':'Beide Kapitel geschafft. Du kannst weiter erkunden.'
+    };
+    let next=routes[id],detail=task;
+    if(id==='desk')detail='Du wachst ohne Erinnerung auf. Wer bist du?';
+    if(device===id&&id){next=task+' · '+action;detail=id==='machine'?'Im Ring kehrt sich die Zeit um.':id==='returnRing'?'Danach läuft die Zeit vorwärts.':'Du bist am richtigen Gerät.';}
+    if(device&&device!==id&&['note','record'].includes(device))detail='Optional · '+g.level[device].label+' · '+action;
+    if(g.story.until>g.time.steps)detail=g.story.note;
+    if(active)[next,detail]=active;
+    if(g.contacts.danger>.38){next='Weiche deiner Kopie aus!';detail='Lauf seitlich weg. Kontakt ist nur im Ring sicher.';}
+    return {id,task,why,how,next,detail};
+  }
+
+  // Optional illuminated floor dots. Build a reverse breadth-first field only
+  // when the destination or a physical barrier changes. No effect on physics.
+  const unit=20;
+  class Trail {
+    build(g,id,key){
+      const l=g.level,w=l.width/unit,h=l.height/unit;
+      this.key=key;this.width=w;
+      const next=this.next=new Int32Array(w*h).fill(-1);
+      const queue=new Int32Array(w*h);
+      for(const b of g.state.solids){
+        for(let y=Math.max(0,Math.floor((b.y-22)/unit));y<h&&y*unit<=b.y+b.h+22;y++)
+          for(let x=Math.max(0,Math.floor((b.x-22)/unit));x<w&&x*unit<=b.x+b.w+22;x++){
+            const dx=Math.max(b.x-x*unit,x*unit-b.x-b.w,0),dy=Math.max(b.y-y*unit,y*unit-b.y-b.h,0);
+            if(dx*dx+dy*dy<=22*22)next[y*w+x]=-2;
+          }
+      }
+      const root=this.cell(l[id]);next[root]=root;queue[0]=root;
+      let end=1;
+      for(let i=0;i<end;i++){
+        const a=queue[i];
+        for(const b of [a-1,a+1,a-w,a+w]){
+          if(next[b]!==-1)continue;
+          next[b]=a;queue[end++]=b;
+        }
+      }
+    }
+    cell(p){return Math.round(p.y/unit)*this.width+Math.round(p.x/unit);}
+    point(i){return {x:i%this.width*unit,y:Math.floor(i/this.width)*unit};}
+    path(g,id){
+      if(!id)return [];
+      const key=id+g.state.doors.map(Number).join('')+g.state.broken;
+      if(key!==this.key)this.build(g,id,key);
+      const start=this.cell(g.p),w=this.width;
+      let i=start;
+      if(this.next[i]<0){
+        let best=Infinity;
+        for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++){
+          const j=start+x+y*w,p=this.point(j),d=Math.hypot(p.x-g.p.x,p.y-g.p.y);
+          if(this.next[j]>=0&&d<best){best=d;i=j;}
+        }
+      }
+      const path=[];
+      while(i>=0&&this.next[i]>=0&&this.next[i]!==i){
+        path.push(this.point(i));i=this.next[i];
+      }
+      path.push(g.level[id]);return path;
+    }
+  }
+  Object.assign(Paradox,{target,guidance,Trail});
 })();
 
 'use strict';
@@ -360,7 +460,7 @@ globalThis.Paradox ||= {};
     get room(){return lab.room(this.p);}
     get rush(){
       const n=this.time.now,a=this.link;
-      if(this.mode==='spin')return a.epoch+1800-n;
+      if(this.mode==='spin')return a.epoch+2880-n;
       if(this.mode==='scan')return n-a.epoch-300;
       if(this.mode==='verify')return a.print-n;
       return 0;
@@ -385,12 +485,12 @@ globalThis.Paradox ||= {};
           if(t.copies.length&&!s.done)return this.say('Ring I ist belegt. Die Rückkehr erfolgt über Ring II.');
           if(!t.copies.length){
             this.checkpoint();
-            if(n<a.epoch+1800){this.mode='spin';return;}
+            if(n<a.epoch+2880){this.mode='spin';return;}
           }
           this.turn(id);break;
         case 'relay':
           if(t.dir>0||a.armed!==null)return this.say('Impuls B · im Zeitspeicher hinterlegt.');
-          a.armed=n;this.say('B schaltet zur gespeicherten Zeit. Weiter durch D zum Scanner A.',3);break;
+          a.armed=n;this.say('B öffnet die Labortür für dein früheres Ich.',4);break;
         case 'scanner':
           if(a.armed===null||t.dir>0||a.complete)return this.say('A · Die Spur hinter der Scheibe gehört dir.');
           a.locked=n;this.mode='scan';break;
@@ -415,14 +515,14 @@ globalThis.Paradox ||= {};
       this.say(this.time.dir<0?'Zeit läuft zurück. Weiche deiner roten Spur aus.':'Zeit läuft vorwärts. Der Empfang ist wieder zugänglich.',3);
     }
     unlock(){
-      this.say('Zwei identische Abdrücke. Schleuse F ist frei. Umgehe die Turbine im Norden oder Süden.',5);
+      this.say('Deine Spur am Kran hat Tür F entriegelt.',5);
       if(!this.story.done)this.checkpoint();
     }
     automate(){
       const t=this.time,n=t.now,a=this.link;
       switch(this.mode){
         case 'watch':
-          if(n>=a.epoch+246){this.mode='';this.say('A offen · Der Scanner hat deine Kennung gelesen.',3);this.checkpoint();}
+          if(n>=a.epoch+246){this.mode='';this.say('Die Gestalt hat deine Kennung benutzt. Wer war das?',6);this.checkpoint();}
           break;
         case 'spin':
           if(this.rush<=0){this.mode='';this.turn('machine');}
@@ -434,7 +534,7 @@ globalThis.Paradox ||= {};
           break;
         case 'scan':
           if(n===a.epoch+120){
-            this.mode='';this.say('Du warst die Gestalt hinter dem Glas. Jetzt zu Ring II.',4);this.checkpoint();
+            this.mode='';this.say('Du warst die Gestalt hinter dem Glas.',6);this.checkpoint();
           }
           break;
         case 'verify':
@@ -1822,6 +1922,7 @@ globalThis.Paradox ||= {};
         c.restore();
         if(f>0)this.halo(259,109,66,ice,.13*f);
       }
+      this.drawTrail(g);
       let slot=0;
       for(const {track,pose} of g.state.echoes){
         if(shutter&&pose.y<318&&pose.x<778&&(age<120||age>240))continue;
@@ -1829,11 +1930,31 @@ globalThis.Paradox ||= {};
       }
       this.runner(time.active,g,slot++);
       for(;slot<this.layers.length;slot++)this.layers[slot].sprite.hidden=true;
-      this.fx.draw(this,g);this.prompt(g);
+      this.fx.draw(this,g);
+      if(this.suggestAction)this.prompt(g);
       if(g.contacts.danger)this.interference(g);
       this.timeline(g);
     }
-        interference(g){
+    drawTrail(g){
+      const id=this.destination;
+      if(!id||g.mode||g.available()===id)return;
+      this.trail??=new Paradox.Trail();
+      const path=this.trail.path(g,id),pulse=this.fx.reduce.matches?0:Math.floor(g.time.steps/10);
+      for(const [i,p] of path.entries()){
+        if(!this.camera.visible(p,10)||Math.hypot(p.x-g.p.x,p.y-g.p.y)<28)continue;
+        const [x,y]=this.at(p),hot=(i-pulse)%5===0;
+        this.box(x-2,y-2,5,5,'#291729');this.box(x-1,y-1,3,3,hot?paper:gold);
+        if(hot)this.halo(x,y,9,gold,.4);
+      }
+      const p=g.level[id];
+      if(!this.camera.visible(p))return;
+      const [x,y]=this.at(p),d=g.level.rings.includes(id)?40:24;
+      for(const u of [-1,1])for(const v of [-1,1]){
+        this.box(x+u*d,y+v*d,-u*7,-v*2,gold);
+        this.box(x+u*d,y+v*d,-u*2,-v*7,gold);
+      }
+    }
+    interference(g){
       const {danger:d,closest}=g.contacts, c=this.c;
       const violet='#c783ff',t=this.fx.reduce.matches?0:g.time.steps;
       const pulse=.5+.5*Math.sin(t*(.13+.16*d));
@@ -2250,7 +2371,8 @@ globalThis.Paradox ||= {};
       if(e.code==='KeyR')press($('#mini'));
     }
   },true);
-const audio=new Paradox.Sound(),store=new Paradox.Storage();
+  const audio=new Paradox.Sound(),store=new Paradox.Storage();
+  let guided='';
   const use=$('#use'),log=$('#debug');
   let saved=null,safe,writing=false,queued=null,available=false,lastSave=0,storageProblem=false;
   async function flush(){
@@ -2270,6 +2392,7 @@ const audio=new Paradox.Sound(),store=new Paradox.Storage();
   }
   function start(data){
     game=new World(data?.current);
+    guided=Paradox.target(game)==='desk'?'desk':'';
     if(data)game.safe=data.safe;
     view.fx.reset(game);view.fade=game.time.dir<0?1:0;
     show('play');save();
@@ -2304,6 +2427,10 @@ const audio=new Paradox.Sound(),store=new Paradox.Storage();
     setText($('#continue b'),saved?'0'+saved.current.story.chapter:'');
     if(!dialog.hidden){
       const info=next==='help'||next==='guide',lost=next==='lost',map=next==='map',confirm=next==='confirm';
+      const briefing=next==='brief';
+      dialog.classList.toggle('briefing',briefing);
+      $('#brief').hidden=!briefing;
+      $('#showWay').hidden=true;
       dialog.classList.toggle('lost',lost);
       dialog.classList.toggle('annihilation',lost&&game.failure.kind==='collision');
       dialog.classList.toggle('info',info);
@@ -2315,9 +2442,18 @@ const audio=new Paradox.Sound(),store=new Paradox.Storage();
       setText($('#chapter'),home.hidden?'Kapitel 0'+n:'PARADOX');
       setText($('#titleName'),home.hidden?Paradox.chapters[n-1]:'One Timeline');
       setText($('#heading'),info?'Einstellungen':map?'Anlage 07':confirm?'Neu beginnen?':lost?
-        game.failure.kind==='collision'?'Temporal Annihilation':'Paradox detected':'Pause');
+        game.failure.kind==='collision'?'Selbstkontakt':'Zeitparadox':'Pause');
       $('#resume').hidden=lost||map||confirm;
       setText($('#resume span'),info?'Zurück':'Fortsetzen');
+      if(briefing){
+        const h=Paradox.guidance(game,touch);
+        setText($('#heading'),h.task);
+        setText($('#recap'),h.why);
+        setText($('#routeInfo'),game.mode?h.next:h.how);
+        setText($('#showWay span'),guided===h.id?'Weg ausblenden':'Weg zeigen');
+        $('#showWay').hidden=!h.id||!!game.mode||game.available()===h.id;
+        setText($('#resume span'),'Weiterspielen');
+      }
       $('#confirm').hidden=!confirm;
       for(const id of ['audio','diagnostics'])$('#'+id).hidden=!info;
       $('#again').hidden=$('#menu').hidden=!lost&&next!=='pause';
@@ -2326,7 +2462,7 @@ const audio=new Paradox.Sound(),store=new Paradox.Storage();
         next==='pause'?'Persönliche Zeit · '+clock(game.time.steps):'');
       if(map){
         Paradox.map($('#atlas canvas'),game);
-        setText($('#atlas p'),game.story.goal(game)+' · '+game.story.seen.length+' / 9 Bereiche');
+        setText($('#atlas p'),Paradox.guidance(game,touch).next+' · '+game.story.seen.length+' / 9 Bereiche');
         $('#atlas ol').replaceChildren(...game.story.log.slice(-4).reverse().map(msg=>{
           const el=document.createElement('li');el.textContent=msg;return el;
         }));
@@ -2340,7 +2476,8 @@ const audio=new Paradox.Sound(),store=new Paradox.Storage();
     show(mode==='help'||mode==='confirm'?'home':mode==='guide'?'pause':'play');
   }
   function command(code,target){
-    if(code==='KeyM'&&(playing()||mode==='map'))show(playing()?'map':'play');
+    if(code==='KeyH'&&(playing()||mode==='brief'))show(playing()?'brief':'play');
+    else if(code==='KeyM'&&(playing()||mode==='map'))show(playing()?'map':'play');
     else if(code==='KeyR'&&game&&['play','pause','lost'].includes(mode))reset();
     else if(code==='F3'){debug=!debug;settings();}
     else if(code==='Escape'&&mode!=='home')playing()?show('pause'):back();
@@ -2352,6 +2489,12 @@ const audio=new Paradox.Sound(),store=new Paradox.Storage();
   on('help',()=>show('help'));on('play',()=>saved?show('confirm'):start());
   on('confirm',()=>start());on('continue',()=>start(saved));on('pause',()=>show('pause'));
   on('mini',()=>show('map'));on('menu',()=>show('home'));on('again',reset);
+  on('assist',()=>show('brief'));
+  on('showWay',()=>{
+    const id=Paradox.target(game);
+    guided=guided===id?'':id;
+    show('play');
+  });
   on('dismiss',back);on('resume',back);on('instructions',()=>show('guide'));
   on('diagnostics',()=>{debug=!debug;settings();});on('audio',()=>{audio.toggle();settings();});
   for(const name of ['pointerdown','keydown'])window.addEventListener(name,()=>audio.unlock(),true);
@@ -2364,30 +2507,26 @@ const audio=new Paradox.Sound(),store=new Paradox.Storage();
     setText($('#direction'),t.dir===1?'Vorwärts':'Invertiert');
     setText($('#copies'),String(t.copies.length));setText($('#time'),clock(t.now));
     const badge=$('#obligation');
-    badge.hidden=t.copies.length!==1;
-    const countdown=n=>Math.max(0,(t.now-n)/60).toFixed(1)+'s';
-    badge.classList.toggle('done',a.complete);
-    setText(badge,(a.armed===null?'B '+countdown(a.B):a.actual.B?'B ✓':'B aktiv')+' · '+(a.locked===null?'A '+countdown(a.epoch+262):a.actual.A?'A ✓':'A aktiv'));
+    badge.hidden=t.copies.length!==1||a.locked!==null;
+    const left=Math.max(0,Math.ceil((t.now-(a.armed===null?a.B:a.epoch+262))/60));
+    badge.classList.toggle('urgent',left<=6);
+    setText(badge,(a.armed===null?'B':'A')+' · '+left+' s');
     const banner=$('#banner');
     banner.hidden=t.steps>=s.bannerUntil||game.mode==='watch';
     if(!banner.hidden)setText(banner,'0'+s.chapter+'  /  '+Paradox.chapters[s.chapter-1]);
-    let msg=s.goal(game);
-    const used={machine:t.copies.length>0,returnRing:s.returned,relay:a.armed!==null,
-      desk:a.epoch!==null,scanner:a.complete,archive:s.archive,core:a.print!==null,reactor:s.done};
-    if(device&&!used[device])msg=(touch?'Aktion':'E')+' · '+lab[device].label;
-    if(s.until>t.steps)msg=s.note;
-    if(game.mode==='spin')msg='Ring I lädt die Zeitreserve …';
-    if(game.mode==='scan')msg='Scanner A · Bewegungsabgleich';
-    if(game.mode==='verify')msg='Archiv · Suche den Impuls der ersten Spur …';
-    if(game.contacts.danger>.38)msg='Selbstkontakt droht · Ausweichen!';
-    if(s.done&&t.steps<s.endingUntil)msg='DO NOT ENTER THE REACTOR. YOU ALREADY KNOW WHY.';
-    setText($('#prompt span'),msg);
-    if(use.dataset.device!==device){
-      use.dataset.device=device;
-      const ring=lab.rings.includes(device);
-      use.classList.toggle('ready',!!device);
-      $('#use use').setAttribute('href',ring?'#hourglass':device?'#power':'#target');
-      setText($('#use span'),ring?'Umkehren':device?'Nutzen':'Aktion');
+    const h=Paradox.guidance(game,touch);
+    if(guided!==h.id)guided='';
+    view.destination=guided;
+    view.suggestAction=device===h.id||device==='record'||device==='note'||s.done;
+    setText($('#prompt span'),h.next);
+    setText($('#prompt small'),h.detail);
+    const suggested=view.suggestAction?device:'';
+    if(use.dataset.device!==suggested){
+      use.dataset.device=suggested;
+      const ring=lab.rings.includes(suggested);
+      use.classList.toggle('ready',!!suggested);
+      $('#use use').setAttribute('href',ring?'#hourglass':suggested?'#power':'#target');
+      setText($('#use span'),'Aktion');
     }
     view.draw(game,dt,Math.max(0,1-accumulator*HZ));
     if(!dt||!view.mapStep||Math.abs(t.steps-view.mapStep)>=4){
@@ -2403,6 +2542,7 @@ const audio=new Paradox.Sound(),store=new Paradox.Storage();
     const elapsed=Math.max(0,(now-previous)/1000);previous=now;
     if(elapsed>0)fps+=(1/elapsed-fps)*.06;
     if(playing()){
+      const before=game.time.copies.length;
       accumulator+=Math.min(.2,elapsed);
       while(accumulator>=1/HZ&&!game.failure){
         const prev=game.state,dir=game.time.dir;
@@ -2411,9 +2551,11 @@ const audio=new Paradox.Sound(),store=new Paradox.Storage();
         for(let i=0;i<240&&game.rush>0&&!game.failure;i++)game.step();
         view.fx.observe(game);audio.observe(game,prev,dir);
         accumulator-=1/HZ;
+        if(before===0&&game.time.copies.length===1)break;
       }
       render(elapsed);
       if(game.failure)show('lost');
+      else if(before===0&&game.time.copies.length===1)show('brief');
       else if(safe!==game.safe||game.time.steps-lastSave>=480)save();
     }else if(mode==='home'&&!reduced.matches)artwork.draw(now/1000);
     requestAnimationFrame(frame);

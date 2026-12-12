@@ -8,9 +8,9 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CjxwYXRoIGZpbGw9IiNmZjU0NGMiIGQ9Ik0xIDZoMzdsLTYgN0gxNmw5IDEwLTUgNXoiLz4KPHBhdGggZmlsbD0iIzU1YmRmZiIgZD0iTTQ3IDQySDEwbDYtN2gxNmwtOS0xMCA1LTV6Ii8+Cjwvc3ZnPgo=">
-  <link rel="stylesheet" href="one-v3.css">
+  <link rel="stylesheet" href="one-v3.css?v=31">
   <script>if (location.protocol !== 'file:') { const link = document.createElement('link'); link.rel = 'manifest'; link.href = 'manifest.webmanifest'; document.head.append(link); }</script>
-  <script defer src="one-v3.js"></script>
+  <script defer src="one-v3.js?v=31"></script>
 </head>
 <body>
   <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -42,7 +42,7 @@
       <h1><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTQgODgiPgo8ZyBmaWxsPSIjZmZmNWRmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgo8cGF0aCBkPSJNMCAwaDU0bDEyIDEydjM2TDU0IDYwSDI0djI4SDB6TTI0IDE5djIyaDE5VjE5WiIvPgo8cGF0aCBpZD0iYSIgZD0iTTczIDg4VjE0TDg3IDBoMzlsMTQgMTR2NzRoLTI0VjYzSDk3djI1Wk05NyAyMHYyNGgxOVYyMFoiLz4KPHBhdGggZD0iTTE0OSAwaDU0bDEzIDEzdjMxbC0xMSAxMSAxNCAzM2gtMjZsLTEyLTI5aC04djI5aC0yNHpNMTczIDE5djIxaDE5VjE5WiIvPgo8cGF0aCBkPSJNMjI1IDg4VjE0bDE0LTE0aDM5bDE0IDE0djc0aC0yNFY2M2gtMTl2MjVaTTI0OSAyMHYyNGgxOVYyMFoiLz4KPHBhdGggZD0iTTMwMSAwaDUzbDE1IDE1djU4bC0xNSAxNWgtNTN6TTMyNSAyMHY0OGgyMFYyMFoiLz4KPHBhdGggZD0iTTM3NyAxNGwxNC0xNGgzOWwxNCAxNHY2MGwtMTQgMTRoLTM5bC0xNC0xNHpNNDAxIDIwdjQ4aDE5VjIwWiIvPgo8cGF0aCBkPSJNNDQ4IDBoMjVsOSAyMyA5LTIzaDIzbC0xOCA0MyAxOCA0NWgtMjVsLTktMjQtOSAyNGgtMjRsMjAtNDVaIi8+CjwvZz48L3N2Zz4=" alt="PARADOX"></h1>
       <nav>
         <button id="play" class="wide primary"><svg aria-hidden="true"><use href="#playIcon"/></svg><span>Neues Spiel</span><kbd class="return"><svg aria-hidden="true"><use href="#enter"/></svg></kbd></button>
-        <button id="continue" disabled class="wide"><svg aria-hidden="true"><use href="#layers"/></svg><span>Fortsetzen</span><b></b></b></button>
+        <button id="continue" disabled class="wide"><svg aria-hidden="true"><use href="#layers"/></svg><span>Fortsetzen</span><b></b></button>
         <button id="help" class="wide "><svg aria-hidden="true"><use href="#keys"/></svg><span>Einstellungen</span></button>
       </nav>
     </div>
@@ -57,12 +57,13 @@
         <div title="Zeitkopien"><svg><use href="#layers"/></svg><span class="long">Kopien</span> <b id="copies">0</b></div>
       </div>
       <div class="actions">
+        <button id="assist" class="icon" title="Hilfe und Weg (H)" aria-label="Hilfe und Weg">?</button>
         <button id="mini" title="Karte (M)" aria-label="Karte"><canvas width="198" height="120"></canvas></button>
         <button class="icon" id="pause" title="Pause (Esc)" aria-label="Pause"><svg><use href="#pauseIcon"/></svg></button>
       </div>
     </header>
     <div id="field"><div id="banner" hidden></div><div id="scene"><canvas id="world" aria-label="Zeitlabor, Spielfeld"></canvas></div></div>
-    <div id="prompt"><b id="obligation" hidden></b><svg><use href="#target"/></svg><span></span></div>
+    <div id="prompt"><div><b id="obligation" hidden></b><span></span></div><small></small></div>
     <footer><output id="time">00:00.00</output><canvas id="line" aria-label="Zeitstrahl"></canvas></footer>
     <div id="touch">
       <div id="stick" role="group" aria-label="Joystick"><div></div></div>
@@ -78,6 +79,11 @@
         <button id="dismiss" class="icon" aria-label="Schließen"><svg aria-hidden="true"><use href="#close"/></svg></button>
       </div>
       <h2 id="heading"></h2>
+      <section id="brief" hidden>
+        <p id="recap"></p>
+        <p id="routeInfo"></p>
+        <small>Die Zeit steht hier still. Mit ? kannst du jederzeit nachlesen.</small>
+      </section>
       <div id="failure" hidden><div class="fracture"><svg><use href="#hourglass"/></svg></div><p></p><pre hidden></pre></div>
       <section id="atlas" hidden><canvas width="1320" height="800"></canvas><p></p><ol></ol></section>
       <div id="guide" hidden>
@@ -100,6 +106,7 @@
       <div id="status"></div>
       <nav>
         <button id="resume" class="wide primary"><svg aria-hidden="true"><use href="#playIcon"/></svg><span>Fortsetzen</span></button>
+        <button id="showWay" class="wide" hidden><svg aria-hidden="true"><use href="#target"/></svg><span>Weg zeigen</span></button>
         <button id="confirm" class="wide primary" hidden><span>Neu beginnen</span></button>
         <button id="again" class="wide "><svg aria-hidden="true"><use href="#restartIcon"/></svg><span>Zum Checkpoint</span></button>
         <button id="instructions" class="wide "><svg aria-hidden="true"><use href="#keys"/></svg><span>Einstellungen</span></button>

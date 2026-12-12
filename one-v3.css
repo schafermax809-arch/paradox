@@ -450,3 +450,45 @@ dl,dd,p{margin:0}
   #mini{height:38px}
   #lab #prompt svg{display:none}
 }
+
+/* One current action and a separate line of context. */
+#lab #prompt{flex-direction:column;gap:4px;line-height:1.25;min-height:4em;letter-spacing:0}
+#prompt>div{display:flex;align-items:center;justify-content:center;gap:9px}
+#lab #prompt span{color:#ffdc91;max-width:100%}
+#lab.unstable #prompt span{color:#ecaaff}
+#lab #prompt small{color:#bdd0e7;font:500 clamp(13px,1.08vw,17px)/1.22 var(--mono)}
+#obligation.urgent{background:#56212b;color:#ffebe3}
+#assist{font:400 25px var(--pixel);color:#ffd78b}
+#overlay.briefing .panel{width:min(510px,98%)}
+#brief p{font:500 clamp(15px,1.4vw,18px)/1.45 var(--mono);color:#e8eaff;margin:14px 0}
+#brief #routeInfo{border-left:3px solid #ffc668;padding:9px 13px;background:#282135;color:#ffdd99}
+#brief small{display:block;color:#a8bed9;font:500 13px/1.35 var(--mono);margin-bottom:20px}
+.briefing #heading{font-size:clamp(23px,3vw,34px);line-height:1.1}
+#showWay{color:#ffd790}
+@media(max-width:600px){
+  #lab #prompt{min-height:5.5em;font-size:13px;gap:3px}
+  #lab #prompt small{font-size:12px}
+  #lab .facility{font-size:11px;gap:3px}
+  #lab .facility b{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  #lab .metrics{font-size:11px}
+  #lab header{gap:4px}
+  #mini{width:53px}
+  #lab .actions{gap:4px}
+  #brief p{font-size:14px}
+}
+@media(max-width:380px){
+  #lab #number{display:none}
+  #lab .facility{font-size:10px}
+  #lab header{grid-template-columns:minmax(0,1fr) auto auto}
+  #lab .icon{width:35px;height:35px}
+  #mini{width:44px;height:35px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  #lab #prompt{font-size:12px;min-height:3.1em;gap:1px}
+  #lab #prompt small{font-size:11px}
+  #overlay.briefing .panel{width:min(700px,99%)}
+  .briefing #heading{font-size:22px;margin:6px 0}
+  #brief p{font-size:13px;margin:5px 0}
+  #brief #routeInfo{padding:5px 10px}
+  #brief small{font-size:12px;margin-bottom:8px}
+}
